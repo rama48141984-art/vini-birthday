@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Vini! 🖤🍷</title>
+    <!-- Importing elegant feminine fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        :root {
+            --burgundy: #800020;
+            --light-burgundy: #9e1b3d;
+            --bg-black: #0a0a0a;
+            --card-bg: #1a1a1a;
+            --text-main: #f5f5f5;
+            --gold: #d4af37;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--bg-black);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--burgundy);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+        }
+
+        .slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            padding: 20px;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .slide.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Slide 1: Password */
+        .password-container {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(128, 0, 32, 0.4);
+            max-width: 400px;
+            width: 90%;
+            border: 1px solid #333;
+        }
+
+        /* Override heading for dark cards to pop */
+        .password-container h1, .gallery-title, #slide3 h1, .final-message h1 {
+            color: var(--light-burgundy);
+        }
+
+        .cute-names {
+            font-size: 1.2rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        input[type="password"] {
+            width: 80%;
+            padding: 10px;
+            background-color: #2a2a2a;
+            color: var(--text-main);
+            border: 2px solid var(--burgundy);
+            border-radius: 10px;
+            font-size: 1.2rem;
+            text-align: center;
+            margin-bottom: 15px;
+            outline: none;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        input[type="password"]:focus {
+            border-color: var(--gold);
+        }
+
+        button {
+            background-color: var(--burgundy);
+            color: white;
+            border: 1px solid var(--light-burgundy);
+            padding: 12px 25px;
+            border-radius: 20px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+        }
+
+        button:hover {
+            background-color: var(--light-burgundy);
+            transform: scale(1.05);
+            border-color: var(--gold);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        #error-msg {
+            color: var(--light-burgundy);
+            font-size: 1rem;
+            font-weight: 600;
+            display: none;
+            margin-top: 15px;
+            animation: shake 0.4s;
+        }
+
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-5px); }
+            100% { transform: translateX(0); }
+        }
+
+        /* Slide 2: Gallery */
+        .gallery-wrapper {
+            height: 95%;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+        }
+        
+        .gallery-title {
+            font-size: 3rem;
+            margin-bottom: 5px;
+        }
+
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            overflow-y: auto;
+            padding: 20px;
+            max-height: 65vh;
+        }
+
+        .photo-card {
+            background: var(--card-bg);
+            padding: 10px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            border: 1px solid var(--burgundy);
+            width: 220px;
+            transform: rotate(-3deg);
+            transition: 0.4s;
+        }
+
+        .photo-card:nth-child(even) {
+            transform: rotate(3deg);
+            border-color: #333; /* Alternate borders slightly */
+        }
+
+        .photo-card:hover {
+            transform: scale(1.15) rotate(0deg);
+            z-index: 10;
+            border-color: var(--gold);
+            box-shadow: 0 10px 25px rgba(128, 0, 32, 0.6);
+        }
+
+        .photo-card img {
+            width: 100%;
+            border-radius: 10px;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .compliment {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin-top: 10px;
+            line-height: 1.2;
+        }
+
+        /* Slide 3: Cake */
+        .cake-container {
+            position: relative;
+            margin-top: 60px;
+            transition: 0.3s;
+        }
+
+        .cake {
+            width: 200px;
+            height: 100px;
+            background: var(--card-bg);
+            border-radius: 10px 10px 0 0;
+            position: relative;
+            border-bottom: 5px solid var(--burgundy);
+            box-shadow: inset 0 -10px 0 rgba(0,0,0,0.5);
+        }
+
+        .cake-bottom {
+            width: 240px;
+            height: 120px;
+            background: var(--burgundy);
+            border-radius: 10px 10px 0 0;
+            position: relative;
+            left: -20px;
+            border-bottom: 5px solid var(--gold);
+            box-shadow: inset 0 -10px 0 rgba(0,0,0,0.5);
+        }
+
+        .plate {
+            width: 300px;
+            height: 20px;
+            background: #333;
+            border-radius: 50%;
+            position: absolute;
+            bottom: -10px;
+            left: -50px;
+            z-index: -1;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.8);
+            border: 2px solid var(--bg-black);
+        }
+
+        .candle {
+            width: 12px;
+            height: 45px;
+            background: repeating-linear-gradient(45deg, var(--gold), var(--gold) 5px, var(--card-bg) 5px, var(--card-bg) 10px);
+            position: absolute;
+            top: -45px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 4px;
+        }
+
+        .flame {
+            width: 16px;
+            height: 28px;
+            background: #ffcc00;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: absolute;
+            top: -28px;
+            left: -2px;
+            box-shadow: 0 0 10px #ffcc00, 0 0 20px #ff9900;
+            animation: flicker 0.5s infinite alternate;
+            transition: opacity 0.3s;
+        }
+
+        @keyframes flicker {
+            0% { transform: scale(1) rotate(-2deg); }
+            100% { transform: scale(1.1) rotate(2deg); opacity: 0.9; }
+        }
+
+        .blown-out {
+            opacity: 0 !important;
+            box-shadow: none !important;
+        }
+
+        .knife {
+            font-size: 3rem;
+            cursor: pointer;
+            margin-top: 40px;
+            display: none;
+            animation: float 2s infinite ease-in-out;
+            background: var(--card-bg);
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: 1px solid var(--burgundy);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        #funny-cake-msg {
+            color: var(--light-burgundy);
+            font-weight: 600;
+            margin-top: 20px;
+            font-size: 1.2rem;
+            display: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Slide 4: Final Message */
+        .final-message {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 650px;
+            box-shadow: 0 10px 30px rgba(128, 0, 32, 0.4);
+            border: 1px solid #333;
+            line-height: 1.6;
+        }
+        
+        .final-message h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .final-message p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .final-message h2 {
+            color: var(--gold);
+        }
+
+        .funny-gift-btn {
+            background-color: var(--gold);
+            color: var(--bg-black);
+            margin-top: 20px;
+            border-radius: 10px;
+            border: none;
+            font-weight: bold;
+        }
+        .funny-gift-btn:hover {
+            background-color: #b8962e;
+            color: white;
+        }
+
+        /* Modal styling for the joke popup */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            animation: fadeIn 0.5s;
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            border: 1px solid var(--burgundy);
+            margin: 15% auto;
+            padding: 20px;
+            border-radius: 20px;
+            max-width: 500px;
+            box-shadow: 0 10px 40px rgba(128, 0, 32, 0.6);
+            position: relative;
+            animation: shake 0.4s;
+        }
+
+        .close {
+            color: var(--text-main);
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: var(--light-burgundy);
+            text-decoration: none;
+        }
+        
+        #warning-title {
+            color: var(--light-burgundy);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SLIDE 1: Password -->
+    <div id="slide1" class="slide active">
+        <div class="password-container">
+            <h1>For My Princess 👑</h1>
+            <p class="cute-names">Hey beautiful... my cutie... my gorgeous Vini!</p>
+            <p style="margin-bottom: 15px;">Enter your birthday to continue:</p>
+            <input type="password" id="passwordInput" placeholder="DDMMYYYY">
+            <br>
+            <button onclick="checkPassword()">Unlock the Magic ✨</button>
+            <p id="error-msg"></p>
+        </div>
+    </div>
+
+    <!-- SLIDE 2: Photo Gallery -->
+    <div id="slide2" class="slide">
+        <div class="gallery-wrapper">
+            <h1 class="gallery-title">A Masterpiece 🖤 (And Sometimes a Goofball)</h1>
+            <div class="gallery">
+                <div class="photo-card">
+                    <img src="photo1.jpg" alt="Vini">
+                    <div class="compliment">Breathtakingly Beautiful ✨</div>
+                </div>
+                <div class="photo-card">
+                    <img src="photo2.jpg" alt="Vini">
+                    <div class="compliment">Probably thinking about food here 🍕</div>
+                </div>
+                <div class="photo-card">
+                    <img src="photo3.jpg" alt="Vini">
+                    <div class="compliment">Elegance Personified 🍷</div>
+                </div>
+                <div class="photo-card">
+                    <img src="photo4.jpg" alt="Vini">
+                    <div class="compliment">Still took 3 hours to get ready 😂</div>
+                </div>
+                <div class="photo-card">
+                    <img src="photo5.jpg" alt="Vini">
+                    <div class="compliment">Flawless As Always 🦋</div>
+                </div>
+                <div class="photo-card">
+                    <img src="photo6.jpg" alt="Vini">
+                    <div class="compliment">Queen of my heart 👑</div>
+                </div>
+                <div class="photo-card">
+                    <img src="photo7.jpg" alt="Vini">
+                    <div class="compliment">The cutest weirdo I know 🥰</div>
+                </div>
+            </div>
+            <button onclick="nextSlide(3)" style="margin-top: 20px;">Next Surprise ➔</button>
+        </div>
+    </div>
+
+    <!-- SLIDE 3: Cake & Candles -->
+    <div id="slide3" class="slide">
+        <h1>Make a Wish, Vini! 🎂</h1>
+        <p style="margin-top:10px; font-size:1.2rem; color: #ccc;">(Blow into your microphone to blow out the candles!)</p>
+        
+        <button id="micBtn" onclick="startMic()" style="margin-top: 20px;">Light the Candles 🔥</button>
+        
+        <div class="cake-container" style="opacity: 0.3; pointer-events: none;" id="cakeArea">
+            <div class="cake-bottom">
+                <div class="cake">
+                    <div class="candle">
+                        <div class="flame" id="flame1"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="plate"></div>
+        </div>
+
+        <p id="funny-cake-msg">Haha! Trick candle! Blow harder! 🤣</p>
+
+        <div class="knife" id="knife" onclick="cutCake()" title="Click to cut the cake!">
+            🔪 Click to Cut!
+        </div>
+    </div>
+
+    <!-- SLIDE 4: Final Message -->
+    <div id="slide4" class="slide">
+        <div class="final-message">
+            <h1>Happy Birthday, Vini! 🎉</h1>
+            <p>To the girl who lights up every room she walks into. May your day be as beautiful, sweet, and extraordinary as you are.</p>
+            <p>You deserve all the happiness in the world today and always. Keep smiling that gorgeous smile of yours!</p>
+            <h2 style="font-size: 2.5rem; margin-top: 20px;">I love you to the moon and back! 🌙🖤</h2>
+            
+            <button class="funny-gift-btn" onclick="showRealGift()">🎁 Click here for your REAL present!</button>
+            <button onclick="showJoke()" style="margin-top: 20px;">A heads-up from the Birthday Girl... 🤔</button>
+        </div>
+    </div>
+
+    <!-- Modal for Joke Popup -->
+    <div id="jokeModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeJoke()">&times;</span>
+            <h2 id="warning-title">A Personal Message from Vini...</h2>
+            <p>Just so you know, when I open my gifts and start using *very colorful* language... those are just extreme compliments! ‘What the [BLEEP]!’ actually means ‘Oh my gosh, I love it so much!’ The louder the beep, the better. 😉 *High-fives and winks.*</p>
+        </div>
+    </div>
+
+    <script>
+        // Navigate between slides
+        function nextSlide(slideNum) {
+            document.querySelectorAll('.slide').forEach(slide => slide.classList.remove('active'));
+            document.getElementById('slide' + slideNum).classList.add('active');
+        }
+
+        // Slide 1: Sassy Password Check
+        const sassyErrors = [
+            "Wow, forgot your own birthday? 🤦‍♀️",
+            "Try again, grandma. 😂",
+            "Is your memory that bad already? 🧐",
+            "Wrong! Hint: It's the day the world got louder. 👶"
+        ];
+
+        function checkPassword() {
+            const pass = document.getElementById('passwordInput').value;
+            const errorMsg = document.getElementById('error-msg');
+            
+            if(pass === "15082009") {
+                nextSlide(2);
+                triggerConfetti();
+            } else {
+                // Remove animation to re-trigger it
+                errorMsg.style.animation = 'none';
+                errorMsg.offsetHeight; // trigger reflow
+                errorMsg.style.animation = null; 
+                
+                // Pick a random sassy error message
+                const randomSass = sassyErrors[Math.floor(Math.random() * sassyErrors.length)];
+                errorMsg.innerText = randomSass;
+                errorMsg.style.display = "block";
+            }
+        }
+
+        // Slide 3: Microphone logic for trick candles
+        let audioContext;
+        let analyser;
+        let microphone;
+        let blowCount = 0;
+        let isBlownOut = false;
+        let cooldown = false;
+
+        async function startMic() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                analyser = audioContext.createAnalyser();
+                microphone = audioContext.createMediaStreamSource(stream);
+                microphone.connect(analyser);
+                analyser.fftSize = 256;
+                
+                // UI updates
+                document.getElementById('micBtn').style.display = 'none';
+                document.getElementById('cakeArea').style.opacity = '1';
+                document.getElementById('cakeArea').style.pointerEvents = 'auto';
+
+                checkAudioLevel();
+            } catch (err) {
+                alert("Microphone access is needed to blow out the candles! Please allow it in your browser.");
+                console.error("Mic error:", err);
+            }
+        }
+
+        function checkAudioLevel() {
+            if (isBlownOut) return;
+
+            const bufferLength = analyser.frequencyBinCount;
+            const dataArray = new Uint8Array(bufferLength);
+            analyser.getByteFrequencyData(dataArray);
+            
+            let sum = 0;
+            for(let i = 0; i < bufferLength; i++) {
+                sum += dataArray[i];
+            }
+            let average = sum / bufferLength;
+            
+            if (average > 60 && !cooldown) { 
+                blowOutCandles();
+            } else {
+                requestAnimationFrame(checkAudioLevel);
+            }
+        }
+
+        function blowOutCandles() {
+            blowCount++;
+            cooldown = true; // Prevent multiple triggers from one breath
+
+            if (blowCount === 1) {
+                // Trick Candle Logic!
+                document.getElementById('flame1').classList.add('blown-out');
+                
+                setTimeout(() => {
+                    document.getElementById('flame1').classList.remove('blown-out');
+                    document.getElementById('funny-cake-msg').style.display = "block";
+                    cooldown = false;
+                    requestAnimationFrame(checkAudioLevel);
+                }, 1500); // Relights after 1.5 seconds
+
+            } else if (blowCount >= 2) {
+                // Actually blows out the second time
+                isBlownOut = true;
+                document.getElementById('flame1').classList.add('blown-out');
+                document.getElementById('funny-cake-msg').innerText = "Okay, okay, you got it! Happy Birthday! 🎉";
+                triggerConfetti();
+                
+                setTimeout(() => {
+                    document.getElementById('knife').style.display = 'block';
+                }, 1000);
+            }
+        }
+
+        // Cut the cake and go to final slide
+        function cutCake() {
+            triggerConfetti(true);
+            setTimeout(() => {
+                nextSlide(4);
+                continuousConfetti();
+            }, 800);
+        }
+
+        // Slide 4: Real Gift Button
+        function showRealGift() {
+            alert("My absolute amazing presence in your life is your present. You're welcome! 😎🖤");
+        }
+
+        // Slide 4: Show and Close Joke Modal
+        function showJoke() {
+            document.getElementById("jokeModal").style.display = "block";
+        }
+
+        function closeJoke() {
+            document.getElementById("jokeModal").style.display = "none";
+        }
+
+        // Close modal if user clicks outside of it
+        window.onclick = function(event) {
+            const modal = document.getElementById("jokeModal");
+            if (event.target === modal) {
+                modal.style.display = "none";
+            }
+        }
+
+        // Confetti Effects (Updated for Burgundy/Gold/Black/White theme)
+        const confettiColors = ['#800020', '#d4af37', '#1a1a1a', '#ffffff'];
+
+        function triggerConfetti(heavy = false) {
+            confetti({
+                particleCount: heavy ? 200 : 100,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: confettiColors
+            });
+        }
+
+        function continuousConfetti() {
+            var duration = 15 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                var particleCount = 50 * (timeLeft / duration);
+                confetti(Object.assign({}, defaults, { 
+                    particleCount,
+                    origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 },
+                    colors: confettiColors
+                }));
+                confetti(Object.assign({}, defaults, { 
+                    particleCount,
+                    origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 },
+                    colors: confettiColors
+                }));
+            }, 250);
+        }
+    </script>
+</body>
+</html>
